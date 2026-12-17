@@ -1,0 +1,11 @@
+'Auditoria.noCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Auditoria.no66' depends on axioms: [Lean.ofReduceBool]
+'Auditoria.only136' depends on axioms: [Lean.ofReduceBool]
+'Auditoria.counts' does not depend on any axioms
+'Auditoria.uniformAdmitted' depends on axioms: [propext, Quot.sound]
+'Auditoria.sensitive' does not depend on any axioms
+'Auditoria.exclude66' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'Auditoria.force136' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Auditoria.conditional' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Auditoria.coefficients' does not depend on any axioms
+'Auditoria.bound17' depends on axioms: [propext, Quot.sound]

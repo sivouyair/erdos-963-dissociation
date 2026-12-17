@@ -1,0 +1,4 @@
+5 | listas normalizadas 79 | máximos por columna (3, 7)
+6 | listas normalizadas 317 | máximos por columna (6, 20)
+7 | listas normalizadas 9 | máximos por columna (3, 12)
+10 | pruebas con puntos distintos 938886 | normalizadas admisibles 2718

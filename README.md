@@ -1,0 +1,44 @@
+# Erdős 963 · Dissociated subsets of real numbers
+
+**Research draft for review · Partial Lean 4 verification · 17 December 2026**
+
+Does every set of 512 distinct real numbers contain nine elements whose 512 subset sums are all different? We study this finite case of [Erdős problem 963](https://www.erdosproblems.com/963). **The proposed bound remains conditional.** The gap is the passage from a hypothetical counterexample to the numerical and modular data used in the proof.
+
+[English manuscript](paper.md) · [Artículo en español (PDF)](audit/Erdos_963_auditoria_512.pdf) · [Notes A–O](notes/README.md) · [Reproduction details in Spanish](audit/LEEME.md)
+
+## What Lean checks
+
+| Statement | Source | Scope |
+| --- | --- | --- |
+| A cycle of eight blocks of size 17 is impossible under explicit residue covers | [Ciclo.lean](audit/Ciclo.lean) | A standalone lemma about lists of integers |
+| The numerical filters exclude 66 and force the uniform split at 136 | [Recuento.lean](audit/Recuento.lean) | Finite searches using `native_decide` |
+| The size bound is 511 under the stated assumptions | [Enlace.lean](audit/Enlace.lean) | See the inputs of `Auditoria.conditional` |
+| Tests with a filter removed, term counts and interpolation coefficients | [Control.lean](audit/Control.lean) and [Coeficientes.lean](audit/Coeficientes.lean) | Checks of specific computations |
+
+The formal files do not define the extremal function on arbitrary real sets. Passing all checks does not establish the proposed 512-element result or the general conjecture. The search proofs depend on the Lean compiler through `Lean.ofReduceBool`. See the full [axiom report](audit/Lean.txt).
+
+## Reproduce the audit
+
+Use Linux with Bash, Lean 4.19.0, Python 3.10 or newer, and the usual GNU command-line tools. Mathlib is unnecessary. From a clone of this repository run
+
+```bash
+cd audit
+sha256sum -c SHA256SUMS
+bash comprobar.sh
+```
+
+This compiles the five Lean files in a temporary directory and runs [Local.py](audit/Local.py). It compares results with the recorded output. The script checks note O only. Earlier notes include separate programs and instructions in the [historical archive](audit/Erdos_963_nueve_512.zip).
+
+## Requests for review
+
+Please open an issue with the relevant note, page or theorem name and a concrete calculation or argument. Reports in English or Spanish are welcome. The highest priority is the rule for **x = 17** in [note N, pages 6–9](notes/N.pdf). The cyclic lemma handles the uniform case, but the rule still matters for nonuniform rows. Two test cases reappear when it is removed.
+
+The [manuscript](paper.md) lists all three outstanding reductions. Independent mathematical review is pending. No priority claim is made.
+
+## Research provenance
+
+This is an AI-assisted research record. OpenAI ChatGPT and Codex generated substantial parts of the proposed mathematical arguments, code, Lean formalizations, checks and exposition. The project was directed by the account holder. Repeated computations and alternative implementations here share mathematical assumptions. External contributions and corrections should identify which results were checked independently.
+
+## Resumen en español
+
+Se investiga el caso de 512 números reales. Lean comprueba un lema cíclico y dos búsquedas numéricas bajo hipótesis explícitas. **La demostración completa está pendiente.** Las tres premisas que requieren revisión aparecen en la página 4 del [manuscrito en español](audit/Erdos_963_auditoria_512.pdf). Se agradecen contraejemplos, objeciones y comprobaciones independientes.

@@ -1,0 +1,12 @@
+142 cuaternas 2193 divisiones 18714924 supervivientes 0
+38 37 29 37
+39 37 28 37
+40 37 27 37
+41 37 26 37
+42 22 39 38
+56 44 0 41
+57 44 0 40
+58 44 0 39
+59 44 0 38
+141 cuaternas 2388 divisiones 21747120 supervivientes 9
+Comprobaciones terminadas.

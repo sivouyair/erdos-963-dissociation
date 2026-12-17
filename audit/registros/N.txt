@@ -1,0 +1,9 @@
+Rejilla 16 4 ceros []
+Rejilla 21 1 ceros [11]
+Rejilla 15 2 ceros []
+Rejilla 12 2 ceros []
+Progresión de trece 42 filas. Opciones [9, 10, 11, 12, 13, 14, 15]
+Tablas locales y aritmética verificadas
+Ternas de M excluidas por las cotas propuestas 10
+Si se aceptan las premisas, G(8) <= 255
+Cota para los reales sin nueve disociados 511

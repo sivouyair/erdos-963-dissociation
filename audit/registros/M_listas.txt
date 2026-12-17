@@ -1,0 +1,8 @@
+141 cuaternas 2381 divisiones 21742464 válidas 0 supervivientes 0
+140 cuaternas 2589 divisiones 25188202 válidas 0 supervivientes 0
+139 cuaternas 2814 divisiones 29087644 válidas 0 supervivientes 0
+138 cuaternas 3055 divisiones 33476242 válidas 0 supervivientes 0
+38 28 34 37
+42 39 22 34
+137 cuaternas 3311 divisiones 38405560 válidas 4 supervivientes 2
+Comprobaciones terminadas.
