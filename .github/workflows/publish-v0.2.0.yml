@@ -1,0 +1,44 @@
+name: Publish research snapshot v0.2.0
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/publish-v0.2.0.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    if: github.repository == 'sivouyair/erdos-963-dissociation' && github.event.before == 'e8a93b5bd4f7af58e3f0e55a424c046cc9af4ccc'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SNAPSHOT: e8a93b5bd4f7af58e3f0e55a424c046cc9af4ccc
+      REPO: sivouyair/erdos-963-dissociation
+    steps:
+      - name: Verify the pinned snapshot and all four downloadable files
+        run: |
+          set -euo pipefail
+          git init --quiet snapshot
+          git -C snapshot fetch --quiet --depth=1 "https://github.com/$REPO.git" "$SNAPSHOT"
+          git -C snapshot checkout --quiet --detach FETCH_HEAD
+          cd snapshot
+          test "$(git rev-parse HEAD)" = "$SNAPSHOT"
+          echo '67fa6e0c32570c886e36982b705ef502cd7e1bf133cc00af6dac1a8e9dcecb43  releases/v0.2.0/SHA256SUMS' | sha256sum -c -
+          sha256sum -c releases/v0.2.0/SHA256SUMS
+          (cd audit/P && sha256sum -c SHA256SUMS)
+          (cd audit/Q && sha256sum -c SHA256SUMS)
+          mkdir ../downloads
+          cp audit/P/Erdos963_NotaP.pdf audit/Q/Erdos963_NotaQ.pdf releases/v0.2.0/{Erdos963_NotaP.zip,Erdos963_NotaQ.zip,DOWNLOADS.sha256} ../downloads/
+          (cd ../downloads && sha256sum -c DOWNLOADS.sha256)
+      - name: Publish notes P and Q as a prerelease and verify the tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release create v0.2.0 downloads/* \
+            --repo "$REPO" --target "$SNAPSHOT" --prerelease \
+            --title 'Erdős 963 · v0.2.0 · Notes P and Q · Exact extension theorem for a fixed set' \
+            --notes-file snapshot/releases/v0.2.0/README.md
+          test "$(gh api "repos/$REPO/git/ref/tags/v0.2.0" --jq .object.sha)" = "$SNAPSHOT"
+          test "$(gh release view v0.2.0 --repo "$REPO" --json assets --jq '.assets | length')" = 5
