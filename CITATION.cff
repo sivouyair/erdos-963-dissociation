@@ -1,12 +1,12 @@
 cff-version: 1.2.0
-message: "Please cite the research draft and acknowledge substantial AI assistance from OpenAI ChatGPT and Codex. The main bound remains conditional."
+message: "Credit NoelSilva for project direction and disclose that OpenAI ChatGPT and Codex generated the mathematics, code and text. The main bound remains conditional."
 title: "Towards Erdős Problem 963: A Cyclic Obstruction and Partial Lean Verification for the 512-Element Case"
 authors:
-  - name: "sivouyair"
+  - name: "NoelSilva"
     website: "https://github.com/sivouyair"
 version: "0.1.0"
 date-released: 2026-12-17
 repository-code: "https://github.com/sivouyair/erdos-963-dissociation"
 commit: "e94207e25d209d8ec7c8f25b68baa88bbc3938e9"
 url: "https://github.com/sivouyair/erdos-963-dissociation/tree/e94207e25d209d8ec7c8f25b68baa88bbc3938e9"
-abstract: "Research draft directed by sivouyair with substantial AI assistance from OpenAI ChatGPT and Codex. The Lean 4 files cover a cyclic obstruction, finite searches and a conditional bound. The reductions from real sets remain to be validated."
+abstract: "NoelSilva initiated the project and provided instructions. OpenAI ChatGPT and Codex generated the arguments, programs, formal proofs and text. Independent review is pending. The Lean 4 files cover a cyclic obstruction, finite searches and a conditional bound. The reductions from real sets remain to be validated."

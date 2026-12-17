@@ -39,8 +39,18 @@ The [manuscript](paper.md) lists all three outstanding reductions. Independent m
 
 ## Research provenance
 
-This is an AI-assisted research record. OpenAI ChatGPT and Codex generated substantial parts of the proposed mathematical arguments, code, Lean formalizations, checks and exposition. The project was directed by the account holder. Repeated computations and alternative implementations here share mathematical assumptions. External contributions and corrections should identify which results were checked independently.
+**NoelSilva** (GitHub account `sivouyair`) initiated the project, gave instructions and authorized publication. **OpenAI ChatGPT and Codex** generated the proposed mathematical arguments, programs, Lean proofs, computational checks and exposition. NoelSilva has not personally verified the mathematics. Repeated computations share mathematical assumptions. Independent review remains pending.
+
+## Licensing and credit
+
+These terms cover the original project material, including the corresponding files in [v0.1.0](https://github.com/sivouyair/erdos-963-dissociation/releases/tag/v0.1.0), to the extent that rights are held by the licensor.
+
+- The original software, including Lean, Python, C++, shell programs and build scripts, is available under the [MIT License](LICENSE).
+- The original manuscript, its Typst source, research notes and explanatory text are available under [Creative Commons Attribution 4.0 International](LICENSE-CC-BY-4.0.txt). Please credit NoelSilva for project direction, retain the AI disclosure, link to the [source](https://github.com/sivouyair/erdos-963-dissociation) and [license](https://creativecommons.org/licenses/by/4.0/), and indicate changes.
+- The same division applies inside archived project files. Third-party material retains its own terms. Citations do not license the referenced works.
 
 ## Resumen en español
 
 Se investiga el caso de 512 números reales. Lean comprueba un lema cíclico y dos búsquedas numéricas bajo hipótesis explícitas. **La demostración completa está pendiente.** Las tres premisas que requieren revisión aparecen en la página 4 del [manuscrito en español](audit/Erdos_963_auditoria_512.pdf). Se agradecen contraejemplos, objeciones y comprobaciones independientes.
+
+**Créditos y licencias.** NoelSilva inició el proyecto, dio instrucciones y autorizó su publicación. ChatGPT y Codex de OpenAI generaron los argumentos, las pruebas formales, los programas y la redacción. NoelSilva no ha verificado personalmente los resultados. El código original se distribuye bajo MIT y el manuscrito y las notas originales bajo CC BY 4.0.
