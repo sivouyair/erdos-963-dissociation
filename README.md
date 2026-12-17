@@ -2,6 +2,8 @@
 
 **Research draft for review · Partial Lean 4 verification · 17 December 2026**
 
+[**v0.1.0 · Credit, citation and checksums / Créditos y verificación**](releases/v0.1.0/README.md) · [Snapshot of the 39 files](https://github.com/sivouyair/erdos-963-dissociation/tree/e94207e25d209d8ec7c8f25b68baa88bbc3938e9)
+
 Does every set of 512 distinct real numbers contain nine elements whose 512 subset sums are all different? We study this finite case of [Erdős problem 963](https://www.erdosproblems.com/963). **The proposed bound remains conditional.** The gap is the passage from a hypothetical counterexample to the numerical and modular data used in the proof.
 
 [English manuscript](paper.md) · [Artículo en español (PDF)](audit/Erdos_963_auditoria_512.pdf) · [Notes A–O](notes/README.md) · [Reproduction details in Spanish](audit/LEEME.md)
