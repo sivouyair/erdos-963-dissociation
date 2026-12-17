@@ -1,0 +1,10 @@
+Cubo simbólico verificado
+Planos y órbitas 545 13
+Dimensión, anclas, familias iniciales 4 1 0
+Dimensión, anclas, familias iniciales 3 11 1
+Dimensión, anclas, familias iniciales 2 2828 395
+Dimensión, anclas, familias iniciales 1 14054 921
+Familias a refinar 4 0
+Familias a refinar 3 1
+Familias a refinar 2 404
+Rectas 922 [('cube', 522), ('exception', 1), ('small', 399)]

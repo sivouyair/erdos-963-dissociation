@@ -1,0 +1,10 @@
+'NotaR.noCommon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NotaQ.uniform32' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'NotaQ.survive' does not depend on any axioms
+'NotaQ.capProof' depends on axioms: [propext, Quot.sound]
+'NotaQ.total55' depends on axioms: [propext, Quot.sound]
+'NotaR.noRing' depends on axioms: [propext, Quot.sound]
+'NotaR.exclude32' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'NotaR.noCommonRing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NotaR.forceDirect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NotaR.noLinkedRing' depends on axioms: [propext, Classical.choice, Quot.sound]

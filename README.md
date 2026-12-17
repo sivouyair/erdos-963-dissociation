@@ -1,6 +1,8 @@
 # Erdős 963 · Dissociated subsets of real numbers
 
-**Research draft v0.2.0 · Partial Lean 4 verification · 17 December 2026**
+**Research draft v0.3.0 · Partial Lean 4 verification · 17 December 2026**
+
+[**v0.3.0 · Research record / Registro de avances**](releases/v0.3.0/README.md) · [Note R (PDF)](audit/R/Erdos963_NotaR.pdf) · [Note S (PDF)](audit/S/Erdos963_NotaS.pdf) · [Download files](https://github.com/sivouyair/erdos-963-dissociation/releases/tag/v0.3.0)
 
 [**v0.2.0 · Research record / Registro de avances**](releases/v0.2.0/README.md) · [Note P (PDF)](audit/P/Erdos963_NotaP.pdf) · [Note Q (PDF)](audit/Q/Erdos963_NotaQ.pdf)
 
@@ -8,7 +10,23 @@
 
 Does every set of 512 distinct real numbers contain nine elements whose 512 subset sums are all different? We study this finite case of [Erdős problem 963](https://www.erdosproblems.com/963). **The proposed bound remains conditional.** The gap is the passage from a hypothetical counterexample to the numerical and modular data used in the proof.
 
-[English manuscript](paper.md) · [Artículo en español (PDF)](audit/Erdos_963_auditoria_512.pdf) · [Notes A–Q](notes/README.md) · [Reproduction details in Spanish](audit/LEEME.md)
+[English manuscript](paper.md) · [Artículo en español (PDF)](audit/Erdos_963_auditoria_512.pdf) · [Notes A–S](notes/README.md) · [Reproduction details in Spanish](audit/LEEME.md)
+
+## What changed in v0.3.0
+
+[Note S](audit/S/Erdos963_NotaS.pdf) proposes a characterization of the thirteen-point case. A set of thirteen distinct reals contains no affinely dissociated six-element subset if and only if it is an arithmetic progression. Here affine dissociation requires distinct sums among subsets of the same size. Pages 2–4 give the reduction and the finite checks. [Lean](audit/S/Trece.lean) verifies the nine witnesses covering 209 of the 210 final choices and checks all 1,716 six-element subsets of the progression. The reduction from arbitrary real sets is a written argument awaiting independent review.
+
+[Note R](audit/R/Erdos963_NotaR.pdf) proposes a classification of eight-point sets by the values common to all their affinely dissociated five-element subsets at coefficient sum three. The classification relies on [a symbolic Python search](audit/R/cubos.py). [Lean](audit/R/Interseccion.lean) proves the diameter contradiction under explicit hypotheses.
+
+For the bound on 32 odd integers, Note S still needs the three intersection bounds for sizes 8, 9 and 10 and the interval inclusion for size 8. The proposed bound of 55 also needs the bound of 24 for positive integers without six dissociated elements. The 512-element result remains conditional.
+
+From the repository root, use Bash, Lean 4.19.0, Python 3.10+, GNU utilities and g++ with C++17 for Note R.
+
+```bash
+sha256sum -c releases/v0.3.0/SHA256SUMS
+(cd audit/R && bash comprobar.sh)
+(cd audit/S && bash comprobar.sh)
+```
 
 ## What changed in v0.2.0
 
@@ -23,7 +41,7 @@ Run each new audit from the repository root in its own subshell. Both require GN
 (cd audit/Q && bash comprobar.sh)
 ```
 
-The [new record](releases/v0.2.0/README.md) describes the remaining assumptions and the extended replication option.
+The [v0.2.0 record](releases/v0.2.0/README.md) describes the remaining assumptions and the extended replication option.
 
 ## What Lean checks in the original audit
 
@@ -50,7 +68,7 @@ This compiles the five Lean files in a temporary directory and runs [Local.py](a
 
 ## Requests for review
 
-Please open an issue with the relevant note, page or theorem name and a concrete calculation or argument. Reports in English or Spanish are welcome. For the revised argument, please check how the hypotheses of [Note P](audit/P/Erdos963_NotaP.pdf) follow from the residue classes and how the exceptional families in [Note J](notes/J.pdf) are covered. [Note Q](audit/Q/Erdos963_NotaQ.pdf) lists the remaining inputs for the bound of 55.
+Please open an issue with the relevant note, page or theorem name and a concrete calculation or argument. Reports in English or Spanish are welcome. For v0.3.0, please review the specialization argument in R, pages 4–5, and the reduction to 22 ratios and 210 choices in S, pages 3–4. For earlier work, please check how the hypotheses of [Note P](audit/P/Erdos963_NotaP.pdf) follow from the residue classes and how the exceptional families in [Note J](notes/J.pdf) are covered. [Note Q](audit/Q/Erdos963_NotaQ.pdf) lists the remaining inputs for the bound of 55.
 
 The [manuscript](paper.md) lists all three outstanding reductions. Independent mathematical review is pending. No priority claim is made.
 
@@ -67,6 +85,8 @@ These terms cover the original project material, including the corresponding fil
 - The same division applies inside archived project files. Third-party material retains its own terms. Citations do not license the referenced works.
 
 ## Resumen en español
+
+La [nota S](audit/S/Erdos963_NotaS.pdf) propone que las únicas configuraciones de trece reales distintos sin seis libres son las progresiones aritméticas. La [nota R](audit/R/Erdos963_NotaR.pdf) estudia los cubos aditivos de ocho puntos. Lean comprueba cálculos finitos y lemas concretos. Falta revisar los argumentos escritos que conectan estos cálculos con conjuntos arbitrarios. Las cotas de 31 y 55 y la propuesta para 512 reales siguen condicionadas. El [registro de v0.3.0](releases/v0.3.0/README.md) detalla las dependencias.
 
 La [nota Q](audit/Q/Erdos963_NotaQ.pdf) prueba que el máximo es 22 para los conjuntos de enteros positivos que contienen los 14 impares especificados y carecen de seis disociados. La [nota P](audit/P/Erdos963_NotaP.pdf) revisa el filtro de 17 en el caso de 512 números reales. Lean comprueba un lema cíclico y dos búsquedas numéricas bajo hipótesis explícitas. **La demostración completa está pendiente.** Las tres premisas que requieren revisión aparecen en la página 4 del [manuscrito en español](audit/Erdos_963_auditoria_512.pdf). Se agradecen contraejemplos, objeciones y comprobaciones independientes.
 

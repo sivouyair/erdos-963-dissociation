@@ -1,0 +1,1 @@
+Con mínimo cero y máximo hasta 24, total 346104, cubos 244, excepciones 3

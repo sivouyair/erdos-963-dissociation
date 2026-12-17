@@ -1,6 +1,6 @@
-# Working notes A–Q
+# Working notes A–S
 
-These Spanish drafts trace the argument in order. Numerical thresholds in the early notes are proposals at the time of writing. Start with Q for the exact extension theorem, P for the revised 17-point filter and O for the original conditional reduction. The letters are cross-references, not a reconstructed Git history.
+These Spanish drafts trace the argument in order. Numerical thresholds in the early notes are proposals at the time of writing. Start with S for the thirteen-point characterization and R for the eight-point classification. See Q for the exact extension theorem, P for the revised 17-point filter and O for the original conditional reduction. The letters are cross-references, not a reconstructed Git history.
 
 | Note | Main topic |
 | --- | --- |
@@ -21,5 +21,9 @@ These Spanish drafts trace the argument in order. Numerical thresholds in the ea
 | [O](../audit/Erdos_963_auditoria_512.pdf) | Partial Lean verification and a cyclic obstruction |
 | [P](../audit/P/Erdos963_NotaP.pdf) | The relaxed 17-point filter and a maximum argument for the uniform case |
 | [Q](../audit/Q/Erdos963_NotaQ.pdf) | Exact extensions of a fixed 14-odd set and the conditional bound of 55 |
+| [R](../audit/R/Erdos963_NotaR.pdf) | Proposed additive cube classification and a diameter argument for four classes of eight |
+| [S](../audit/S/Erdos963_NotaS.pdf) | Thirteen points without six affinely dissociated elements and a conditional reduction for 32 odd integers |
 
-The [archive of notes A–N](../audit/Erdos_963_nueve_512.zip) retains the original directory layout and nested packages so that scripts using earlier results still work. Extract each ZIP in a separate directory. The [v0.2.0 record](../releases/v0.2.0/README.md) links to the new sources, checksums and reproducible archives.
+The [v0.3.0 record](../releases/v0.3.0/README.md) links to the proofs, archives and checksums for R and S.
+
+The [archive of notes A–N](../audit/Erdos_963_nueve_512.zip) retains the original directory layout and nested packages so that scripts using earlier results still work. Extract each ZIP in a separate directory. The [v0.2.0 record](../releases/v0.2.0/README.md) links to the sources, checksums and archives for P and Q.
