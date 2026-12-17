@@ -1,6 +1,6 @@
-# Working notes A–O
+# Working notes A–Q
 
-These Spanish drafts trace the argument in order. Numerical thresholds in the early notes are proposals at the time of writing. Start with O for the present scope and N for the filters. The letters are cross-references, not a reconstructed Git history.
+These Spanish drafts trace the argument in order. Numerical thresholds in the early notes are proposals at the time of writing. Start with Q for the exact extension theorem, P for the revised 17-point filter and O for the original conditional reduction. The letters are cross-references, not a reconstructed Git history.
 
 | Note | Main topic |
 | --- | --- |
@@ -19,5 +19,7 @@ These Spanish drafts trace the argument in order. Numerical thresholds in the ea
 | [M](M.pdf) | Eleven-point families and the threshold 520 |
 | [N](N.pdf) | Proposed 512-element case |
 | [O](../audit/Erdos_963_auditoria_512.pdf) | Partial Lean verification and a cyclic obstruction |
+| [P](../audit/P/Erdos963_NotaP.pdf) | The relaxed 17-point filter and a maximum argument for the uniform case |
+| [Q](../audit/Q/Erdos963_NotaQ.pdf) | Exact extensions of a fixed 14-odd set and the conditional bound of 55 |
 
-The [archive of notes A–N](../audit/Erdos_963_nueve_512.zip) retains the original directory layout and nested packages so that scripts using earlier results still work. Extract each ZIP in a separate directory. The most recent [audit](../audit) is available directly as source files.
+The [archive of notes A–N](../audit/Erdos_963_nueve_512.zip) retains the original directory layout and nested packages so that scripts using earlier results still work. Extract each ZIP in a separate directory. The [v0.2.0 record](../releases/v0.2.0/README.md) links to the new sources, checksums and reproducible archives.

@@ -1,0 +1,10 @@
+'NotaQ.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NotaQ.bound22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NotaQ.exactFamily' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'NotaQ.dataC' depends on axioms: [propext]
+'NotaQ.safe24' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'NotaQ.data24' depends on axioms: [propext]
+'NotaQ.uniform32' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'NotaQ.survive' does not depend on any axioms
+'NotaQ.capProof' depends on axioms: [propext, Quot.sound]
+'NotaQ.total55' depends on axioms: [propext, Quot.sound]

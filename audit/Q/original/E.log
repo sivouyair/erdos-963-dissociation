@@ -1,0 +1,40 @@
+Sin 13 vecinos mutuamente compatibles hasta 68
+{(8, 7), (6, 7), (8, 5), (6, 5)}
+(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12) {1, 2, 3, 4, 5, 6, 7, 8}
+85 505
+familias 117
+13 545 3
+pre 1 74313
+pre 2 44996
+pre 3 89
+pre 4 0
+4 processed 0 no6 0 near 0 exact 0
+3 processed 89 no6 80 near 1 exact 1
+2 processed 49334 no6 43217 near 509 exact 466
+1 processed 74991 no6 56545 near 568 exact 538
+Asimétricos {(0, 1, 2, 3, 4, 5, 6, 8), (0, 1, 2, 3, 4, 5, 7, 8)}
+3 [9, 10, 11, 12, 13, 14, 15] 0
+5 [9, 10, 11, 12, 13, 14, 15] 0
+Caso 9
+cases 52 nodes by dimension 74969 14252 700 0 checked 3616 solutions 0
+Caso 10
+cases 65 nodes by dimension 46394 11425 570 0 checked 3941 solutions 0
+Caso 8
+100 10925
+200 23418
+300 25161
+400 27247
+500 29744
+600 40617
+700 54271
+800 65378
+900 78435
+1000 91753
+cases 1078 nodes by dimension 3215852 446771 17859 36 checked 103456 solutions 0
+6 puntos, representantes 32383 descartes 18662 resultados [((4, 'resto'), 11152), ((5, 'resto'), 860), ((6, 'progresión'), 24), ((6, 'resto'), 1685)]
+7 puntos, representantes 370775 descartes 369637 resultados [((3, 'resto'), 814), ((5, 'progresión'), 324)]
+Suma 32, pendientes geométricos [(8, 8, 8, 8), (10, 5, 8, 9), (12, 3, 8, 9)]
+Suma 71, cuaternas previas 110
+Divisiones examinadas 1164010 sin supervivientes
+'Umbral.recorrido' depends on axioms: [Lean.ofReduceBool]
+'Umbral.cierre' depends on axioms: [propext, Quot.sound]

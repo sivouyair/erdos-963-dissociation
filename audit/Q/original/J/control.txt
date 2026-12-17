@@ -1,0 +1,4 @@
+Listas 18276, traslaciones 20, admisibles 260
+Grupos en intervalo ampliado 13436, pasan solo impares 51, finales 0
+Grupos con el corte de Python 12904, pasan solo impares 51
+Ejemplo de 24 sin seis comprobado

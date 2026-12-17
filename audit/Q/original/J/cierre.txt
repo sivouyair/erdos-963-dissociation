@@ -1,0 +1,4 @@
+Listas, máximos con 13 vecinos, cliques, solo impares con d <= 5
+18276 8847 12904 51
+Traslaciones, desplazamientos admisibles 20 260
+Sin candidatos de tamaño 25

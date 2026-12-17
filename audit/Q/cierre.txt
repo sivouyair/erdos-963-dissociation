@@ -1,0 +1,7 @@
+n=11 listas=18276 |K|: 11->18042 12->132 13->90 14->12 extensiones=348 distintas=29
+traslaciones=20 desplazamientos=260 grupos=13450 sin6enimpares=51 conUnPar=51 imparesDistintos=1
+n=12 listas=29 |K|: 12->16 13->13 extensiones=13 distintas=1
+traslaciones=1 desplazamientos=16 grupos=2635 sin6enimpares=330 conUnPar=329 imparesDistintos=136
+n=13 listas=1 |K|: 13->1 extensiones=0 distintas=0
+traslaciones=0 desplazamientos=0 grupos=38 sin6enimpares=23 conUnPar=23 imparesDistintos=23
+Ejemplo de 24 comprobado

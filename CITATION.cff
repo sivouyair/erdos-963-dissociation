@@ -4,9 +4,8 @@ title: "Towards Erdős Problem 963: A Cyclic Obstruction and Partial Lean Verifi
 authors:
   - name: "NoelSilva"
     website: "https://github.com/sivouyair"
-version: "0.1.0"
+version: "0.2.0"
 date-released: 2026-12-17
 repository-code: "https://github.com/sivouyair/erdos-963-dissociation"
-commit: "e94207e25d209d8ec7c8f25b68baa88bbc3938e9"
-url: "https://github.com/sivouyair/erdos-963-dissociation/tree/e94207e25d209d8ec7c8f25b68baa88bbc3938e9"
-abstract: "NoelSilva initiated the project and provided instructions. OpenAI ChatGPT and Codex generated the arguments, programs, formal proofs and text. Independent review is pending. The Lean 4 files cover a cyclic obstruction, finite searches and a conditional bound. The reductions from real sets remain to be validated."
+url: "https://github.com/sivouyair/erdos-963-dissociation/tree/v0.2.0"
+abstract: "NoelSilva initiated the project and provided instructions. OpenAI ChatGPT and Codex generated the arguments, programs, formal proofs and text. Independent review is pending. Version 0.2.0 includes an exact Lean 4 extension theorem for one set of fourteen odd integers, a revised 17-point filter and conditional finite searches. The reductions from real sets remain to be validated."

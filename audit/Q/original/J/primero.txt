@@ -1,0 +1,4 @@
+Familias iniciales en dos y tres parámetros 79 4
+Planos y familias finales en dos parámetros 4852 139
+Rectas y listas distintas obtenidas de familias 64891 18062
+Listas directas, comunes y unión 2521 2307 18276
