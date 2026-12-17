@@ -1,0 +1,42 @@
+name: Publish research snapshot v0.1.0
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/publish-v0.1.0.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    if: github.repository == 'sivouyair/erdos-963-dissociation' && github.event.before == '0427cff344de55b7f970f8fcf7aca4067c319adc'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SNAPSHOT: e94207e25d209d8ec7c8f25b68baa88bbc3938e9
+      RECORD: 0427cff344de55b7f970f8fcf7aca4067c319adc
+    steps:
+      - name: Verify all 39 files against the published record
+        run: |
+          set -euo pipefail
+          git init --quiet
+          git fetch --quiet --depth=2 https://github.com/sivouyair/erdos-963-dissociation.git "$RECORD"
+          test "$(git rev-parse "$RECORD^")" = "$SNAPSHOT"
+          git show "$RECORD:releases/v0.1.0/README.md" > NOTES.md
+          git show "$RECORD:releases/v0.1.0/SHA256SUMS" > SHA256SUMS
+          echo 'd05d01976e4a14fbeda3d0527c8fbc7e89d828e7a9565f4bbee22146263afe05  SHA256SUMS' | sha256sum -c -
+          mkdir snapshot
+          git archive "$SNAPSHOT" | tar -x -C snapshot
+          cd snapshot
+          sha256sum -c ../SHA256SUMS
+      - name: Publish the verified revision for independent review
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release create v0.1.0 SHA256SUMS \
+            --repo sivouyair/erdos-963-dissociation --target "$SNAPSHOT" \
+            --title 'Erdős 963 · v0.1.0 · Partial Lean 4 verification' \
+            --notes-file NOTES.md --prerelease
+          test "$(gh api repos/sivouyair/erdos-963-dissociation/git/ref/tags/v0.1.0 --jq .object.sha)" = "$SNAPSHOT"
+          gh release view v0.1.0 --repo sivouyair/erdos-963-dissociation --json url,tagName,isPrerelease,publishedAt
