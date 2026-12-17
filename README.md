@@ -1,6 +1,8 @@
 # Erdős 963 · Dissociated subsets of real numbers
 
-**Research draft v0.3.0 · Partial Lean 4 verification · 17 December 2026**
+**Research draft v0.4.0 · 17 December 2026 · Independent review requested**
+
+[**v0.4.0 · Research record / Registro de avances**](releases/v0.4.0/README.md) · [Note V (PDF)](audit/V/Erdos963_NotaV.pdf) · [Note U (PDF)](audit/U/Erdos963_NotaU.pdf) · [Note T (PDF)](audit/T/Erdos963_NotaT.pdf) · [Complete V archive including U, T and S](releases/v0.4.0/Erdos963_NotaV.zip)
 
 [**v0.3.0 · Research record / Registro de avances**](releases/v0.3.0/README.md) · [Note R (PDF)](audit/R/Erdos963_NotaR.pdf) · [Note S (PDF)](audit/S/Erdos963_NotaS.pdf) · [Download files](https://github.com/sivouyair/erdos-963-dissociation/releases/tag/v0.3.0)
 
@@ -8,9 +10,21 @@
 
 [**v0.1.0 · Credit, citation and checksums / Créditos y verificación**](releases/v0.1.0/README.md) · [Snapshot of the 39 files](https://github.com/sivouyair/erdos-963-dissociation/tree/e94207e25d209d8ec7c8f25b68baa88bbc3938e9)
 
-Does every set of 512 distinct real numbers contain nine elements whose 512 subset sums are all different? We study this finite case of [Erdős problem 963](https://www.erdosproblems.com/963). **The proposed bound remains conditional.** The gap is the passage from a hypothetical counterexample to the numerical and modular data used in the proof.
+Does every set of 512 distinct real numbers contain nine elements whose 512 subset sums are all different? We study this finite case of [Erdős problem 963](https://www.erdosproblems.com/963). **Notes T, U and V propose a computer-assisted proof of this finite case.** Independent review of the written reductions and the coverage of the programs is pending. This project makes no claim to a solution for general n.
 
-[English manuscript](paper.md) · [Artículo en español (PDF)](audit/Erdos_963_auditoria_512.pdf) · [Notes A–S](notes/README.md) · [Reproduction details in Spanish](audit/LEEME.md)
+[Earlier English manuscript](paper.md) · [Artículo anterior en español (PDF)](audit/Erdos_963_auditoria_512.pdf) · [Notes A–V](notes/README.md) · [Original audit in Spanish](audit/LEEME.md)
+
+## Where to start in v0.4.0
+
+Read [V, pages 1–2](audit/V/Erdos963_NotaV.pdf) for the argument and its dependencies. In the table, the middle column gives the domain of a set with no dissociated subset of the indicated size. All subset sums of a dissociated set are distinct, including the empty sum.
+
+| Note | Domain and excluded subset | Proposed size bound |
+| --- | --- | --- |
+| [T](audit/T/LEEME.md) | Positive integers, no dissociated seven | 55 |
+| [U](audit/U/LEEME.md) | Positive odd integers, no dissociated eight | 65 |
+| [V](audit/V/LEEME.md) | Positive odd integers, no dissociated nine | 135 |
+
+If the three bounds hold, a set of positive integers with no dissociated nine has size at most 135 + 65 + 55 = 255 by splitting off odd elements twice after normalization. The reduction in V then gives at most 2 × 255 + 1 = 511 distinct reals. [Run the checks and review the remaining steps](releases/v0.4.0/README.md). Earlier sections below describe the status at each release.
 
 ## What changed in v0.3.0
 
@@ -68,9 +82,9 @@ This compiles the five Lean files in a temporary directory and runs [Local.py](a
 
 ## Requests for review
 
-Please open an issue with the relevant note, page or theorem name and a concrete calculation or argument. Reports in English or Spanish are welcome. For v0.3.0, please review the specialization argument in R, pages 4–5, and the reduction to 22 ratios and 210 choices in S, pages 3–4. For earlier work, please check how the hypotheses of [Note P](audit/P/Erdos963_NotaP.pdf) follow from the residue classes and how the exceptional families in [Note J](notes/J.pdf) are covered. [Note Q](audit/Q/Erdos963_NotaQ.pdf) lists the remaining inputs for the bound of 55.
+Please open an issue with the relevant note, page or theorem name and a concrete calculation or argument. Reports in English or Spanish are welcome. For v0.4.0, please check the coverage of the searches in T and U, the bounds on 17 points in V (pages 4–5) and the exclusion of the uniform split in V (page 13). For v0.3.0, please review the specialization argument in R, pages 4–5, and the reduction to 22 ratios and 210 choices in S, pages 3–4. For earlier work, please check how the hypotheses of [Note P](audit/P/Erdos963_NotaP.pdf) follow from the residue classes and how the exceptional families in [Note J](notes/J.pdf) are covered. [Note Q](audit/Q/Erdos963_NotaQ.pdf) lists the remaining inputs for the bound of 55.
 
-The [manuscript](paper.md) lists all three outstanding reductions. Independent mathematical review is pending. No priority claim is made.
+The [earlier manuscript](paper.md) lists the three reductions addressed by T, U and V. Independent mathematical review is pending. No priority claim is made.
 
 ## Research provenance
 
@@ -85,6 +99,10 @@ These terms cover the original project material, including the corresponding fil
 - The same division applies inside archived project files. Third-party material retains its own terms. Citations do not license the referenced works.
 
 ## Resumen en español
+
+La [nota V](audit/V/Erdos963_NotaV.pdf) propone una demostración asistida por computadora para el caso de 512 reales. Usa las cotas de 55 y 65 de [T](audit/T/Erdos963_NotaT.pdf) y [U](audit/U/Erdos963_NotaU.pdf) y propone la de 135 para impares. Los dos recuentos de V dejan ocho grupos de 17. Falta revisar de forma independiente si las restricciones cubren todos los casos y si el argumento de la página 13 descarta ese reparto. El [registro de v0.4.0](releases/v0.4.0/README.md) incluye las instrucciones de reproducción.
+
+### Antecedentes hasta v0.3.0
 
 La [nota S](audit/S/Erdos963_NotaS.pdf) propone que las únicas configuraciones de trece reales distintos sin seis libres son las progresiones aritméticas. La [nota R](audit/R/Erdos963_NotaR.pdf) estudia los cubos aditivos de ocho puntos. Lean comprueba cálculos finitos y lemas concretos. Falta revisar los argumentos escritos que conectan estos cálculos con conjuntos arbitrarios. Las cotas de 31 y 55 y la propuesta para 512 reales siguen condicionadas. El [registro de v0.3.0](releases/v0.3.0/README.md) detalla las dependencias.
 

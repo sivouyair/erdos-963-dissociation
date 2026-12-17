@@ -1,0 +1,4 @@
+Cotas directas de 18 a 22 [13, 9, 8, 5, 4]
+Cuaternas 56
+Divisiones 937629
+Después de cada posición [403791, 257496, 197646, 96989, 10031, 1542, 1232, 0]

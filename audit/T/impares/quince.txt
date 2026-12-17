@@ -1,0 +1,10 @@
+Cubos
+Dimensión y familias 4 1
+Dimensión y familias 3 77
+Dimensión y familias 2 1912
+Dimensión y familias 1 7342
+Selecciones descartadas o ramificadas [(1, 65080), (2, 11508), (3, 504), (4, 8)]
+Excepciones y progresión de nueve
+Dimensión y familias 2 3
+Dimensión y familias 1 34
+Selecciones descartadas o ramificadas [(1, 30), (2, 2)]

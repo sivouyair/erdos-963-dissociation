@@ -1,0 +1,4 @@
+Iniciales 79 4
+Dos parámetros 139
+Familias, directas, unión 18062 2521 18276
+Máximos formales repetidos 70 0

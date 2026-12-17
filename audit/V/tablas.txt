@@ -1,0 +1,10 @@
+Tamaño 15 directas 39 16
+Tamaño 16 directas 33 12
+Tamaño 17 directas 20 11
+Tamaño 18 directas 13 5 fijas 16 13
+Tamaño 19 directas 9 0 fijas 15 9
+Tamaño 20 directas 8 0 fijas 14 8
+Tamaño 21 directas 2 0 fijas 9 6
+Tamaño 22 directas 0 0 fijas 9 2
+Formas de grado uno en P 13
+Si se relaja el límite de 17 a 22 reaparece (20, 39, 22, 16, 22, 0, 0, 17)

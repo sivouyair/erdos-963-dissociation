@@ -1,6 +1,6 @@
-# Working notes A–S
+# Working notes A–V
 
-These Spanish drafts trace the argument in order. Numerical thresholds in the early notes are proposals at the time of writing. Start with S for the thirteen-point characterization and R for the eight-point classification. See Q for the exact extension theorem, P for the revised 17-point filter and O for the original conditional reduction. The letters are cross-references, not a reconstructed Git history.
+These Spanish drafts trace the argument in order. Numerical thresholds in the early notes are proposals at the time of writing. Start with [V](../audit/V/Erdos963_NotaV.pdf) for the latest argument and [the v0.4.0 record](../releases/v0.4.0/README.md) for its dependencies. See S for the thirteen-point characterization and R for the eight-point classification. See Q for the exact extension theorem, P for the revised 17-point filter and O for the original conditional reduction. The letters are cross-references, not a reconstructed Git history.
 
 | Note | Main topic |
 | --- | --- |
@@ -23,6 +23,9 @@ These Spanish drafts trace the argument in order. Numerical thresholds in the ea
 | [Q](../audit/Q/Erdos963_NotaQ.pdf) | Exact extensions of a fixed 14-odd set and the conditional bound of 55 |
 | [R](../audit/R/Erdos963_NotaR.pdf) | Proposed additive cube classification and a diameter argument for four classes of eight |
 | [S](../audit/S/Erdos963_NotaS.pdf) | Thirteen points without six affinely dissociated elements and a conditional reduction for 32 odd integers |
+| [T](../audit/T/Erdos963_NotaT.pdf) | Proposed bound of 55 for positive integers without seven dissociated elements |
+| [U](../audit/U/Erdos963_NotaU.pdf) | Proposed bound of 65 for odd positive integers without eight dissociated elements |
+| [V](../audit/V/Erdos963_NotaV.pdf) | Proposed bound of 135 for odd positive integers without nine dissociated elements and the case of 512 real numbers |
 
 The [v0.3.0 record](../releases/v0.3.0/README.md) links to the proofs, archives and checksums for R and S.
 

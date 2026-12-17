@@ -1,0 +1,5 @@
+13 1 [7, 3]
+Familias y rectas 41 208
+12 249 [13, 7]
+Familias y rectas 320 1590
+11 1910 [17, 11]

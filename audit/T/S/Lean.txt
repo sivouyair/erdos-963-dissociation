@@ -1,0 +1,12 @@
+'NotaS.hexTable' depends on axioms: [propext]
+'NotaS.extraTable' depends on axioms: [propext]
+'NotaS.valid' does not depend on any axioms
+'NotaS.cover' does not depend on any axioms
+'NotaS.sharp' does not depend on any axioms
+'NotaS.shift' does not depend on any axioms
+'NotaS.quints' does not depend on any axioms
+'NotaS.fourTest' depends on axioms: [propext]
+'NotaS.eightTest' depends on axioms: [propext]
+'NotaS.fiveTest' depends on axioms: [propext]
+'NotaS.uniform' depends on axioms: [propext, Quot.sound]
+'NotaS.bigTest' does not depend on any axioms

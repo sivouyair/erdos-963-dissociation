@@ -1,0 +1,7 @@
+Rejilla 15 2 ceros []
+Rejilla 16 1 ceros []
+Rejilla 21 1 ceros [11]
+Grados y residuos comprobados
+Progresión de trece frente a once, sin grupos
+Listas sin seis libres once.txt 1300
+Listas sin seis libres doce.txt 138

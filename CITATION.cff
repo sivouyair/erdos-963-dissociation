@@ -1,11 +1,11 @@
 cff-version: 1.2.0
-message: "Credit NoelSilva for project direction and disclose that OpenAI ChatGPT and Codex generated the mathematics, code and text. The main bound remains conditional."
-title: "Towards Erdős Problem 963: A Cyclic Obstruction and Partial Lean Verification for the 512-Element Case"
+message: "Credit NoelSilva for project direction and disclose that OpenAI ChatGPT and Codex generated the mathematics, code and text. The proposed proof awaits independent review."
+title: "Towards Erdős Problem 963: A Proposed Computer-Assisted Proof for 512 Real Numbers"
 authors:
   - name: "NoelSilva"
     website: "https://github.com/sivouyair"
-version: "0.3.0"
+version: "0.4.0"
 date-released: 2026-12-17
 repository-code: "https://github.com/sivouyair/erdos-963-dissociation"
-url: "https://github.com/sivouyair/erdos-963-dissociation/tree/v0.3.0"
-abstract: "NoelSilva initiated the project and provided instructions. OpenAI ChatGPT and Codex generated the mathematical arguments, code, checks and exposition. Notes R and S propose an eight-point cube classification and a characterization of thirteen real points with no affinely dissociated six-element subset. Lean verifies finite computations and selected implications. The written reductions await independent review. The 55 and 512 bounds remain conditional."
+url: "https://github.com/sivouyair/erdos-963-dissociation/tree/v0.4.0"
+abstract: "NoelSilva initiated the project and provided instructions. OpenAI ChatGPT and Codex generated the mathematical arguments, code, checks and exposition. Notes T, U and V propose bounds of 55, 65 and 135 that together imply the finite case of 512 distinct real numbers. Formal verification is partial. Independent review of the reductions and calculations is pending. The general problem is outside the claim."
