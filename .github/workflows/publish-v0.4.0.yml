@@ -1,0 +1,49 @@
+name: Publish research snapshot v0.4.0
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/publish-v0.4.0.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    if: github.repository == 'sivouyair/erdos-963-dissociation' && github.event.before == 'c4b9a04f3a46ec64b9b094915b7e0d67c3064c95'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SNAPSHOT: c4b9a04f3a46ec64b9b094915b7e0d67c3064c95
+      REPO: sivouyair/erdos-963-dissociation
+    steps:
+      - name: Verify the pinned snapshot and all six downloadable files
+        run: |
+          set -euo pipefail
+          git init --quiet snapshot
+          git -C snapshot fetch --quiet --depth=1 "https://github.com/$REPO.git" "$SNAPSHOT"
+          git -C snapshot checkout --quiet --detach FETCH_HEAD
+          cd snapshot
+          test "$(git rev-parse HEAD)" = "$SNAPSHOT"
+          echo '5a6ebc5207c016fefbb9b52c8bd041dbff1bc74a9a4ff8cde4ae44ea3ec77da9  releases/v0.4.0/SHA256SUMS' | sha256sum -c -
+          sha256sum -c releases/v0.4.0/SHA256SUMS
+          for letter in T U V; do
+            (cd "audit/$letter" && sha256sum -c SHA256SUMS)
+          done
+          mkdir ../downloads
+          cp audit/T/Erdos963_NotaT.pdf audit/U/Erdos963_NotaU.pdf audit/V/Erdos963_NotaV.pdf releases/v0.4.0/{Erdos963_NotaT.zip,Erdos963_NotaU.zip,Erdos963_NotaV.zip,DOWNLOADS.sha256} ../downloads/
+          (cd ../downloads && sha256sum -c DOWNLOADS.sha256)
+      - name: Publish notes T, U and V as a prerelease and verify the tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release create v0.4.0 downloads/* \
+            --repo "$REPO" --target "$SNAPSHOT" --prerelease \
+            --title 'Erdős 963 · v0.4.0 · Notes T, U and V · Proposed proof for 512 real numbers' \
+            --notes-file snapshot/releases/v0.4.0/README.md
+          test "$(gh api "repos/$REPO/git/ref/tags/v0.4.0" --jq .object.sha)" = "$SNAPSHOT"
+          test "$(gh release view v0.4.0 --repo "$REPO" --json assets --jq '.assets | length')" = 7
+          mkdir verification
+          gh release download v0.4.0 --repo "$REPO" --dir verification
+          cmp downloads/DOWNLOADS.sha256 verification/DOWNLOADS.sha256
+          (cd verification && sha256sum -c DOWNLOADS.sha256)
