@@ -1,0 +1,48 @@
+name: Publish research snapshot v0.3.0
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/publish-v0.3.0.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    if: github.repository == 'sivouyair/erdos-963-dissociation' && github.event.before == 'e8e5c531d353cd4047f5f0e3f0ffd0d0ea463026'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SNAPSHOT: e8e5c531d353cd4047f5f0e3f0ffd0d0ea463026
+      REPO: sivouyair/erdos-963-dissociation
+    steps:
+      - name: Verify the pinned snapshot and all four downloadable files
+        run: |
+          set -euo pipefail
+          git init --quiet snapshot
+          git -C snapshot fetch --quiet --depth=1 "https://github.com/$REPO.git" "$SNAPSHOT"
+          git -C snapshot checkout --quiet --detach FETCH_HEAD
+          cd snapshot
+          test "$(git rev-parse HEAD)" = "$SNAPSHOT"
+          echo '12d86f70c79a775a879996ca0edbc9220a44adc3e2ddc4ac050dd71939f2d443  releases/v0.3.0/SHA256SUMS' | sha256sum -c -
+          sha256sum -c releases/v0.3.0/SHA256SUMS
+          (cd audit/R && sha256sum -c SHA256SUMS)
+          (cd audit/S && sha256sum -c SHA256SUMS)
+          mkdir ../downloads
+          cp audit/R/Erdos963_NotaR.pdf audit/S/Erdos963_NotaS.pdf releases/v0.3.0/{Erdos963_NotaR.zip,Erdos963_NotaS.zip,DOWNLOADS.sha256} ../downloads/
+          (cd ../downloads && sha256sum -c DOWNLOADS.sha256)
+      - name: Publish notes R and S as a prerelease and verify the tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release create v0.3.0 downloads/* \
+            --repo "$REPO" --target "$SNAPSHOT" --prerelease \
+            --title 'Erdős 963 · v0.3.0 · Notes R and S · Thirteen points and additive cubes' \
+            --notes-file snapshot/releases/v0.3.0/README.md
+          test "$(gh api "repos/$REPO/git/ref/tags/v0.3.0" --jq .object.sha)" = "$SNAPSHOT"
+          test "$(gh release view v0.3.0 --repo "$REPO" --json assets --jq '.assets | length')" = 5
+          mkdir verification
+          gh release download v0.3.0 --repo "$REPO" --dir verification
+          cmp downloads/DOWNLOADS.sha256 verification/DOWNLOADS.sha256
+          (cd verification && sha256sum -c DOWNLOADS.sha256)
