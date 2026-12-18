@@ -176,7 +176,7 @@ theorem parity {k A B : Nat} (hA : Cap k A) (hB : OddCap (k+1) B) :
   intro xs hn hp bad
   cases xs with
   | nil => simp
-  | cons x t => exact descend hA hB x _ hn hp bad ⟨x, by simp, le_rfl⟩
+  | cons x t => exact descend hA hB x _ hn hp bad ⟨x, by simp, Nat.le_refl x⟩
 
 theorem step55 (g5 : Cap 5 24) (f6 : OddCap 6 31) : Cap 6 55 :=
   parity g5 f6
