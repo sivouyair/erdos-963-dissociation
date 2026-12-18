@@ -1,0 +1,49 @@
+name: Publish research snapshot v0.5.0
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/publish-v0.5.0.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    if: github.repository == 'sivouyair/erdos-963-dissociation' && github.event.before == '2bef538b28e3f1337212e6b22893e537cdefd89c'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    env:
+      SNAPSHOT: 2bef538b28e3f1337212e6b22893e537cdefd89c
+      REPO: sivouyair/erdos-963-dissociation
+    steps:
+      - name: Check pinned commit, all source hashes, and archive contents
+        run: |
+          set -euo pipefail
+          git init --quiet snapshot
+          git -C snapshot fetch --quiet --depth=1 "https://github.com/$REPO.git" "$SNAPSHOT"
+          git -C snapshot checkout --quiet --detach FETCH_HEAD
+          cd snapshot
+          test "$(git rev-parse HEAD)" = "$SNAPSHOT"
+          echo 'eaff1b406f641cef9cca9a5ad6fc3ac28221f78bc9b3510031c0b9f945d26492  releases/v0.5.0/SHA256SUMS' | sha256sum -c -
+          sha256sum -c releases/v0.5.0/SHA256SUMS
+          (cd audit/AE && sha256sum -c SHA256SUMS)
+          mkdir ../downloads
+          cp audit/AE/Erdos963_AE.pdf releases/v0.5.0/{Erdos963_AE.zip,DOWNLOADS.sha256} ../downloads/
+          (cd ../downloads && sha256sum -c DOWNLOADS.sha256)
+          python3 -m zipfile -e ../downloads/Erdos963_AE.zip ../extracted
+          diff -qr audit/AE ../extracted/AE
+      - name: Create a research prerelease, check the tag and download all assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release create v0.5.0 downloads/* \
+            --repo "$REPO" --target "$SNAPSHOT" --prerelease \
+            --title 'Erdős 963 · v0.5.0 · Edition AE · Proposed proof for 512 distinct real numbers' \
+            --notes-file snapshot/releases/v0.5.0/README.md
+          test "$(gh api "repos/$REPO/git/ref/tags/v0.5.0" --jq .object.sha)" = "$SNAPSHOT"
+          test "$(gh release view v0.5.0 --repo "$REPO" --json assets --jq '.assets | length')" = 3
+          mkdir verification
+          gh release download v0.5.0 --repo "$REPO" --dir verification
+          cmp downloads/DOWNLOADS.sha256 verification/DOWNLOADS.sha256
+          (cd verification && sha256sum -c DOWNLOADS.sha256)
