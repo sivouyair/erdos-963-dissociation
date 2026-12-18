@@ -1,0 +1,20 @@
+Seis, dimensión y familias 4 1
+Seis, dimensión y familias 3 170
+Seis, dimensión y familias 2 6722
+Seis, dimensión y familias 1 1190
+Tamaño, dimensión y familias 8 4 47
+Tamaño, dimensión y familias 8 3 2206
+Tamaño, dimensión y familias 8 2 58072
+Tamaño, dimensión y familias 8 1 13792
+Familias de ocho retenidas por dimensión [(1, 34), (2, 93)]
+Ocho (0, 1, 2, 3, 4, 5, 6, 8) (9, 10, 11, 12, 13, 14, 15) 8
+Ocho (0, 1, 2, 3, 4, 5, 7, 8) (6, 9, 10, 11, 12, 13, 14) 8
+Ocho (0, 1, 2, 3, 4, 6, 7, 8) (10, 11, 12, 13, 14) 6
+Ocho (0, 1, 3, 4, 5, 7, 8, 11) (12, 15, 16, 19, 20) 6
+Ocho (0, 2, 3, 4, 5, 7, 8, 10) (9, 12, 14, 15, 17) 6
+Tamaño, dimensión y familias 9 2 1716
+Tamaño, dimensión y familias 9 1 184
+Tamaño, dimensión y familias 9 1 449
+Nueve (0, 1, 2, 3, 4, 5, 6, 7, 8) (10, 11, 12, 13, 14) 6
+Tamaño, dimensión y familias 10 1 6
+Sin diez con cinco valores ampliados

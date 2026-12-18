@@ -4,8 +4,8 @@ title: "Towards Erdős Problem 963: A Proposed Computer-Assisted Proof for 512 R
 authors:
   - name: "NoelSilva"
     website: "https://github.com/sivouyair"
-version: "0.4.0"
+version: "0.5.0"
 date-released: 2026-12-17
 repository-code: "https://github.com/sivouyair/erdos-963-dissociation"
-url: "https://github.com/sivouyair/erdos-963-dissociation/tree/v0.4.0"
-abstract: "NoelSilva initiated the project and provided instructions. OpenAI ChatGPT and Codex generated the mathematical arguments, code, checks and exposition. Notes T, U and V propose bounds of 55, 65 and 135 that together imply the finite case of 512 distinct real numbers. Formal verification is partial. Independent review of the reductions and calculations is pending. The general problem is outside the claim."
+url: "https://github.com/sivouyair/erdos-963-dissociation/tree/v0.5.0"
+abstract: "NoelSilva initiated the project and provided instructions. OpenAI ChatGPT and Codex generated the mathematical arguments, code, checks and exposition. Edition AE revises the degree-four argument in U and V. The proposed proof relies on bounds of 55, 65 and 135 that would together imply the finite case of 512 distinct real numbers. Formal verification is partial. Independent review of the reductions and calculations is pending. The general problem is outside the claim."

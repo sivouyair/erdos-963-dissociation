@@ -1,0 +1,7 @@
+Razones verificadas 22
+Selecciones 210 admisible [(-5, -3, -1, 1, 3, 5)]
+Grado 3 máximo 8 parámetros [27, 29, 31, 33]
+Grado 4 máximo 5 parámetros [27, 45]
+Repartos ordenados 889 supervivientes [(8, 8, 8, 8)]
+Máximo en la división grande 30
+Distancia nueve excluida por tres totales

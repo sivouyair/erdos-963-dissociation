@@ -1,0 +1,2 @@
+'NotaT.cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NotaT.bound' depends on axioms: [propext, Quot.sound]

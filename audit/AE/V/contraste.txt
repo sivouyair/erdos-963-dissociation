@@ -1,0 +1,3 @@
+Cuaternas ordenadas 13001
+Divisiones antes de las máscaras 161090159
+Supervivientes [(17, 17, 17, 17, 17, 17, 17, 17)]

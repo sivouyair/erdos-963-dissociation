@@ -1,0 +1,5 @@
+11 listas 18276 tamaños de K [(11, 18042), (12, 132), (13, 90), (14, 12)] extensiones 348 distintas 29
+12 listas 29 tamaños de K [(12, 16), (13, 13)] extensiones 13 distintas 1
+13 listas 1 tamaños de K [(13, 1)] extensiones 0 distintas 0
+Sextetos con 64 sumas 404
+Ejemplo de 24, sextetos 134596 máximo de sumas distintas 63
