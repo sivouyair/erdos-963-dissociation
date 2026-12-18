@@ -1,0 +1,34 @@
+name: Lean 4.19 · AF y regresión de S y T
+on:
+  push:
+    branches: [lean/af-paridad]
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Verificar el código de la revisión
+        run: |
+          set -euo pipefail
+          git init --quiet .
+          git fetch --quiet --depth=1 https://github.com/sivouyair/erdos-963-dissociation.git "$GITHUB_SHA"
+          git checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst | tar --zstd -x -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.19.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Recurrencia en enteros positivos
+        run: |
+          set -euo pipefail
+          lean --version | grep 'version 4.19.0,'
+          lean -DwarningAsError=true formal/AF/Parity.lean | tee "$RUNNER_TEMP/af.log"
+          if grep -Eq 'sorryAx|ofReduceBool' "$RUNNER_TEMP/af.log"; then exit 1; fi
+      - name: Volver a verificar Cierre y los cinco módulos de S
+        if: success() || failure()
+        working-directory: audit/AE/T
+        run: |
+          set -euo pipefail
+          lean -DwarningAsError=true Cierre.lean | tee "$RUNNER_TEMP/Cierre.txt"
+          diff -u Cierre.txt "$RUNNER_TEMP/Cierre.txt"
+          (cd S && bash comprobar.sh)
