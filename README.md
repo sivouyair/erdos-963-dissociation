@@ -10,6 +10,8 @@ Does every set of 512 distinct real numbers contain nine elements whose 512 subs
 
 NoelSilva initiated and directed the project through instructions. OpenAI ChatGPT and Codex generated the arguments, computations and text. NoelSilva has not personally verified the mathematics.
 
+**18 December 2026 · [AQ supplement for review](audit/AQ/)** — Can one always choose seven elements from 23 distinct integers so that their 35 triple sums are distinct? AQ gives a second computer-assisted argument for the local lemma in AE. [Spanish PDF](audit/AQ/Erdos963_AQ.pdf) · [Download code and witnesses](audit/Erdos963_AQ.zip) · [Review discussion](https://github.com/sivouyair/erdos-963-dissociation/issues/1)
+
 ## Review v0.5.0
 
 Start with the first four pages of the [PDF](audit/AE/Erdos963_AE.pdf). Each block then has its own page numbers. The table describes a set with no dissociated subset of the indicated size.
@@ -112,6 +114,8 @@ These terms cover the original project material, including the corresponding fil
 - The same division applies inside archived project files. Third-party material retains its own terms. Citations do not license the referenced works.
 
 ## Resumen en español
+
+**Suplemento AQ del 18 de diciembre de 2026.** La [nota de seis páginas](audit/AQ/Erdos963_AQ.pdf) propone una segunda prueba del umbral de 23 enteros para siete elementos con todas sus sumas de tres distintas. El [paquete reproducible](audit/Erdos963_AQ.zip) incluye los 129 ejemplos del filtro de parejas de U y un testigo por caso. Se solicita revisión independiente de la cobertura de las familias.
 
 La [edición AE](audit/AE/Erdos963_AE.pdf) integra las cotas propuestas de 55, 65 y 135 y corrige dos usos de la paridad en el argumento de grado cuatro. Si se validan todas las reducciones, entre 512 reales distintos habría nueve con todas sus sumas de subconjuntos diferentes. La revisión matemática independiente sigue pendiente. El [registro v0.5.0](releases/v0.5.0/README.md) documenta los cambios y las [preguntas para revisores](audit/AE/REVISION.md) indican los pasos prioritarios.
 
